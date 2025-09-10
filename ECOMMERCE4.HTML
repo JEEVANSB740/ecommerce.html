@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GAMEZONE E-Shop</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: url("ChatGPT Image Sep 10, 2025, 10_16_08 AM.png") no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 20px;
+    }
+
+    /* Common wrapper */
+    .wrapper {
+      background: rgba(255, 255, 255, 0.9);
+      width: 100%;
+      max-width: 420px;
+      padding: 30px 20px;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Landing page */
+    #landingPage {
+      text-align: center;
+    }
+
+    #landingPage h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #007BFF;
+    }
+
+    #landingPage button {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    #landingPage .signin-btn {
+      background: #007BFF;
+      color: white;
+    }
+    #landingPage .signin-btn:hover {
+      background: #0056b3;
+    }
+
+    #landingPage .signup-btn {
+      background: #28a745;
+      color: white;
+    }
+    #landingPage .signup-btn:hover {
+      background: #1e7e34;
+    }
+
+    /* Tabs + Forms section */
+    #formsPage {
+      display: none;
+    }
+
+    .tab-buttons {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 20px;
+    }
+
+    .tab-buttons button {
+      flex: 1;
+      padding: 12px 0;
+      border: none;
+      background: #eee;
+      color: #333;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .tab-buttons button.active {
+      background: #007BFF;
+      color: white;
+    }
+
+    .form-container {
+      display: none;
+      flex-direction: column;
+    }
+
+    .form-container.active {
+      display: flex;
+    }
+
+    .form-container input {
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .form-container button {
+      background-color: #007BFF;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .form-container button:hover {
+      background-color: #0056b3;
+    }
+
+    .form-container p {
+      text-align: center;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .form-container a {
+      color: #007BFF;
+      text-decoration: none;
+    }
+
+    .form-container a:hover {
+      text-decoration: underline;
+    }
+
+    .message {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 5px;
+      text-align: center;
+      display: none;
+    }
+
+    .success-message {
+      background-color: #d4edda;
+      border: 1px solid #c3e6cb;
+      color: #155724;
+    }
+
+    .error-message {
+      background-color: #f8d7da;
+      border: 1px solid #f5c6cb;
+      color: #721c24;
+    }
+
+    .welcome-text {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #007BFF;
+    }
+
+    /* --- Main Shop Page --- */
+    .shop-page {
+      display: none;
+      background: white;
+      color: black;
+      width: 100%;
+      height: 100%;
+      padding: 30px;
+      overflow-y: auto;
+    }
+
+    .shop-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .shop-header h1 {
+      color: #007BFF;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .product {
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      background: #f9f9f9;
+    }
+
+    .product img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .product h3 {
+      margin-bottom: 10px;
+    }
+
+    .product button {
+      padding: 8px 12px;
+      background: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .product button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <!-- Landing Page -->
+  <div class="wrapper" id="landingPage">
+    <h1>🎮 Welcome to GameZone</h1>
+    <button class="signin-btn" onclick="goToForms('signIn')">Sign In</button>
+    <button class="signup-btn" onclick="goToForms('signUp')">Sign Up</button>
+  </div>
+
+  <!-- Forms Page -->
+  <div class="wrapper" id="formsPage">
+    <div class="tab-buttons">
+      <button id="signInTab" class="active">Sign In</button>
+      <button id="signUpTab">Sign Up</button>
+    </div>
+
+    <!-- Message Box -->
+    <div id="messageBox" class="message"></div>
+
+    <!-- Sign In Form -->
+    <form id="signInForm" class="form-container active">
+      <h2 class="welcome-text">👋 Welcome Back</h2>
+      <input type="text" name="username" placeholder="Username or Email" required />
+      <input type="password" name="password" placeholder="Password" required />
+      <button type="submit">Sign In</button>
+      <p>
+        <a href="#" onclick="switchTab('forgot')">Forgot Password?</a>
+      </p>
+      <p>
+        Don't have an account? <a href="#" onclick="switchTab('signUp')">Sign Up</a>
+      </p>
+    </form>
+
+    <!-- Sign Up Form -->
+    <form id="signUpForm" class="form-container">
+      <h2 class="welcome-text">🕹️ Create Your Account</h2>
+      <input type="text" name="fullname" placeholder="Full Name" required />
+      <input type="email" name="email" placeholder="Email" required />
+      <input type="text" name="username" placeholder="Username" required />
+      <input type="password" id="signUpPassword" placeholder="Password" required />
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" required />
+      <button type="submit">Sign Up</button>
+      <p>
+        Already have an account? <a href="#" onclick="switchTab('signIn')">Sign In</a>
+      </p>
+    </form>
+
+    <!-- Forgot Password Form -->
+    <form id="forgotForm" class="form-container">
+      <h2 class="welcome-text">🔑 Reset Password</h2>
+      <input type="email" id="forgotEmail" placeholder="Enter your registered email" required />
+      <button type="submit">Reset Password</button>
+      <p>
+        Remembered your password? <a href="#" onclick="switchTab('signIn')">Sign In</a>
+      </p>
+    </form>
+  </div>
+
+  <!-- Main E-Commerce Page -->
+  <div class="shop-page" id="shopPage">
+    <div class="shop-header">
+      <h1>GAMEZONE E-Shop</h1>
+      <button onclick="logout()">Logout</button>
+    </div>
+    <div class="products">
+      <div class="product">
+        <img src="download (3).jpeg" alt="Laptop">
+        <h3>Gaming Laptop</h3>
+        <p>$1200</p>
+        <button>Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="download.jpeg" alt="Mouse">
+        <h3>Gaming Mouse</h3>
+        <p>$60</p>
+        <button>Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="download (2).jpeg" alt="Headset">
+        <h3>Gaming Headset</h3>
+        <p>$90</p>
+        <button>Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="download (1).jpeg" alt="Keyboard">
+        <h3>Mechanical Keyboard</h3>
+        <p>$150</p>
+        <button>Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const signInTab = document.getElementById('signInTab');
+    const signUpTab = document.getElementById('signUpTab');
+    const signInForm = document.getElementById('signInForm');
+    const signUpForm = document.getElementById('signUpForm');
+    const forgotForm = document.getElementById('forgotForm');
+    const messageBox = document.getElementById('messageBox');
+
+    const landingPage = document.getElementById('landingPage');
+    const formsPage = document.getElementById('formsPage');
+    const shopPage = document.getElementById('shopPage');
+
+    // Dummy correct password
+    const correctPassword = "123456";
+
+    function goToForms(defaultTab) {
+      landingPage.style.display = "none";
+      formsPage.style.display = "block";
+      switchTab(defaultTab);
+    }
+
+    function switchTab(tab) {
+      hideMessage();
+      signInForm.classList.remove('active');
+      signUpForm.classList.remove('active');
+      forgotForm.classList.remove('active');
+      signInTab.classList.remove('active');
+      signUpTab.classList.remove('active');
+
+      if (tab === 'signIn') {
+        signInForm.classList.add('active');
+        signInTab.classList.add('active');
+      } else if (tab === 'signUp') {
+        signUpForm.classList.add('active');
+        signUpTab.classList.add('active');
+      } else if (tab === 'forgot') {
+        forgotForm.classList.add('active');
+      }
+    }
+
+    function showMessage(text, isSuccess = true) {
+      messageBox.innerText = text;
+      messageBox.className = `message ${isSuccess ? 'success-message' : 'error-message'}`;
+      messageBox.style.display = 'block';
+    }
+
+    function hideMessage() {
+      messageBox.style.display = 'none';
+      messageBox.className = 'message';
+      messageBox.innerText = '';
+    }
+
+    // Sign In Handler
+    signInForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const password = signInForm.querySelector('input[name="password"]').value;
+      if (password === correctPassword) {
+        formsPage.style.display = "none";
+        shopPage.style.display = "block";
+        document.body.style.background = "#fff"; // remove bg image for shop
+      } else {
+        showMessage("❌ Incorrect Password!", false);
+      }
+    });
+
+    // Sign Up Handler
+    signUpForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const password = document.getElementById("signUpPassword").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+      if (password !== confirmPassword) {
+        showMessage("❌ Passwords do not match!", false);
+      } else {
+        showMessage("✅ Account Created Successfully!");
+        switchTab('signIn');
+      }
+    });
+
+    // Forgot Password Handler
+    forgotForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById("forgotEmail").value;
+      if (email.trim() !== "") {
+        showMessage(`✅ Password reset link sent to ${email}`);
+        switchTab('signIn');
+      } else {
+        showMessage("❌ Please enter your email", false);
+      }
+    });
+
+    function logout() {
+      shopPage.style.display = "none";
+      landingPage.style.display = "block";
+      document.body.style.background = 'url("ChatGPT Image Sep 10, 2025, 10_16_08 AM.png") no-repeat center center/cover';
+    }
+  </script>
+</body>
+</html>
+
